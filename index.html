@@ -1,0 +1,616 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Wave Studios | Riding the Creative Tide</title>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600;700;800&family=Open+Sans:wght@300;400;600&display=swap" rel="stylesheet">
+    
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Custom Config for Tailwind -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        wave: {
+                            dark: '#0a0f1c',
+                            blue: '#0077be',
+                            cyan: '#00e5ff',
+                            slate: '#1e293b',
+                            light: '#f8fafc'
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Open Sans', 'sans-serif'],
+                        heading: ['Montserrat', 'sans-serif'],
+                    },
+                    backgroundImage: {
+                        'hero-pattern': "linear-gradient(to right bottom, rgba(10, 15, 28, 0.8), rgba(10, 15, 28, 0.6)), url('https://images.unsplash.com/photo-1492691527719-9d1e07e534b4?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80')",
+                        'footer-texture': "url('https://www.transparenttextures.com/patterns/cubes.png')",
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Custom Styles for nuances Tailwind handles differently */
+        body {
+            background-color: #0a0f1c;
+            color: #f8fafc;
+        }
+        
+        /* Wave Text Gradient */
+        .text-gradient {
+            background: linear-gradient(to right, #0077be, #00e5ff);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        /* Scroll Reveal Animation Classes */
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s ease-out;
+        }
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Nav Transition */
+        nav {
+            transition: background-color 0.3s ease, padding 0.3s ease;
+        }
+        
+        .scrolled-nav {
+            background-color: rgba(10, 15, 28, 0.95);
+            backdrop-filter: blur(10px);
+            padding-top: 1rem !important;
+            padding-bottom: 1rem !important;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+        }
+
+        /* Smooth scrolling adjustments */
+        html {
+            scroll-padding-top: 80px;
+        }
+
+        /* Portfolio Image Hover */
+        .portfolio-item:hover .portfolio-overlay {
+            opacity: 1;
+        }
+        .portfolio-item img {
+            transition: transform 0.5s ease;
+        }
+        .portfolio-item:hover img {
+            transform: scale(1.05);
+        }
+    </style>
+</head>
+<body class="font-sans antialiased selection:bg-wave-cyan selection:text-wave-dark">
+
+    <!-- Navigation -->
+    <nav id="navbar" class="fixed w-full z-50 py-6 px-4 md:px-8 transition-all duration-300">
+        <div class="max-w-7xl mx-auto flex justify-between items-center">
+            <a href="#" class="text-2xl font-heading font-bold tracking-tighter flex items-center gap-2">
+                <i class="fa-solid fa-water text-wave-cyan text-3xl"></i>
+                <span>WAVE<span class="text-wave-cyan">STUDIOS</span></span>
+            </a>
+
+            <!-- Desktop Menu -->
+            <div class="hidden md:flex space-x-8 items-center font-heading font-semibold text-sm tracking-wide">
+                <a href="#home" class="hover:text-wave-cyan transition-colors">HOME</a>
+                <a href="#about" class="hover:text-wave-cyan transition-colors">ABOUT</a>
+                <a href="#services" class="hover:text-wave-cyan transition-colors">SERVICES</a>
+                <a href="#portfolio" class="hover:text-wave-cyan transition-colors">PORTFOLIO</a>
+                <a href="#packages" class="hover:text-wave-cyan transition-colors">PACKAGES</a>
+                <a href="#contact" class="bg-wave-cyan text-wave-dark px-5 py-2 rounded-full hover:bg-white transition-all transform hover:scale-105">BOOK NOW</a>
+            </div>
+
+            <!-- Mobile Menu Button -->
+            <button id="mobile-menu-btn" class="md:hidden text-2xl text-white">
+                <i class="fa-solid fa-bars"></i>
+            </button>
+        </div>
+
+        <!-- Mobile Menu Overlay -->
+        <div id="mobile-menu" class="fixed inset-0 bg-wave-dark bg-opacity-95 z-40 transform translate-x-full transition-transform duration-300 flex flex-col justify-center items-center space-y-8 text-xl font-heading font-bold md:hidden">
+            <button id="close-menu-btn" class="absolute top-6 right-6 text-3xl text-wave-cyan">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+            <a href="#home" class="mobile-link hover:text-wave-cyan">HOME</a>
+            <a href="#about" class="mobile-link hover:text-wave-cyan">ABOUT</a>
+            <a href="#services" class="mobile-link hover:text-wave-cyan">SERVICES</a>
+            <a href="#portfolio" class="mobile-link hover:text-wave-cyan">PORTFOLIO</a>
+            <a href="#packages" class="mobile-link hover:text-wave-cyan">PACKAGES</a>
+            <a href="#contact" class="mobile-link text-wave-cyan">CONTACT US</a>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <header id="home" class="relative h-screen flex items-center justify-center bg-hero-pattern bg-cover bg-center bg-no-repeat bg-fixed">
+        <div class="absolute inset-0 bg-gradient-to-b from-transparent to-wave-dark opacity-90"></div>
+        
+        <div class="relative z-10 text-center px-4 max-w-4xl mx-auto reveal active">
+            <p class="text-wave-cyan font-bold tracking-[0.2em] mb-4 text-sm md:text-base uppercase animate-pulse">Wave Studios Media</p>
+            <h1 class="text-5xl md:text-7xl lg:text-8xl font-heading font-extrabold mb-6 leading-tight">
+                Riding the <br>
+                <span class="text-gradient">Creative Tide</span>
+            </h1>
+            <p class="text-gray-300 text-lg md:text-xl mb-10 max-w-2xl mx-auto leading-relaxed">
+                We craft powerful visual experiences that inspire, influence, and connect. We bring your vision to life with excellence and innovation.
+            </p>
+            <div class="flex flex-col md:flex-row gap-4 justify-center">
+                <a href="#contact" class="px-8 py-4 bg-wave-cyan text-wave-dark font-bold rounded-full hover:bg-white transition-all transform hover:-translate-y-1 shadow-lg shadow-cyan-500/50">
+                    Book a Consultation
+                </a>
+                <a href="#portfolio" class="px-8 py-4 border-2 border-white text-white font-bold rounded-full hover:bg-white hover:text-wave-dark transition-all transform hover:-translate-y-1">
+                    View Our Work
+                </a>
+            </div>
+        </div>
+
+        <!-- Scroll Down Indicator -->
+        <div class="absolute bottom-10 left-1/2 transform -translate-x-1/2 animate-bounce text-wave-cyan">
+            <i class="fa-solid fa-chevron-down text-2xl"></i>
+        </div>
+    </header>
+
+    <!-- About Section -->
+    <section id="about" class="py-20 relative overflow-hidden">
+        <!-- Background Element -->
+        <div class="absolute top-0 right-0 w-64 h-64 bg-wave-blue opacity-5 rounded-full filter blur-3xl transform translate-x-1/2 -translate-y-1/2"></div>
+
+        <div class="max-w-7xl mx-auto px-4 md:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
+                <!-- Image Grid -->
+                <div class="grid grid-cols-2 gap-4 reveal">
+                    <!-- Placeholder: Replace src with images from your Drive -->
+                    <img src="https://images.unsplash.com/photo-1598550476439-6847785fcea6?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Studio Equipment" class="rounded-2xl w-full h-64 object-cover transform translate-y-8 shadow-2xl border border-gray-800">
+                    <img src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Team Working" class="rounded-2xl w-full h-64 object-cover shadow-2xl border border-gray-800">
+                </div>
+
+                <!-- Content -->
+                <div class="reveal">
+                    <h2 class="text-wave-cyan font-bold tracking-widest uppercase mb-2">Who We Are</h2>
+                    <h3 class="text-4xl font-heading font-bold mb-6">Redefining how stories are told through visuals.</h3>
+                    <p class="text-gray-400 mb-6 leading-relaxed">
+                        Wave Studio Media was founded in South Africa with one purpose—to redefine how stories are told through visuals. We are a professional media production company built on passion, precision, and purpose.
+                    </p>
+                    
+                    <div class="space-y-6">
+                        <div class="flex items-start gap-4">
+                            <div class="w-12 h-12 rounded-full bg-wave-slate flex items-center justify-center flex-shrink-0 text-wave-cyan">
+                                <i class="fa-solid fa-bullseye text-xl"></i>
+                            </div>
+                            <div>
+                                <h4 class="text-xl font-bold mb-1">Our Mission</h4>
+                                <p class="text-sm text-gray-400">To empower brands, businesses, and individuals through exceptional storytelling and creative media solutions.</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start gap-4">
+                            <div class="w-12 h-12 rounded-full bg-wave-slate flex items-center justify-center flex-shrink-0 text-wave-cyan">
+                                <i class="fa-solid fa-eye text-xl"></i>
+                            </div>
+                            <div>
+                                <h4 class="text-xl font-bold mb-1">Our Vision</h4>
+                                <p class="text-sm text-gray-400">To become Africa’s leading media production powerhouse, sharing the continent’s creativity with the world.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="mt-8 grid grid-cols-2 gap-4">
+                        <div class="bg-wave-slate p-4 rounded-lg border border-gray-800">
+                            <h5 class="text-wave-cyan font-bold mb-1">Creativity</h5>
+                            <p class="text-xs text-gray-400">Imagination first.</p>
+                        </div>
+                        <div class="bg-wave-slate p-4 rounded-lg border border-gray-800">
+                            <h5 class="text-wave-cyan font-bold mb-1">Innovation</h5>
+                            <p class="text-xs text-gray-400">Evolving tech.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section id="services" class="py-24 bg-wave-slate relative">
+        <!-- Wave SVG Separator Top -->
+        <div class="absolute top-0 left-0 w-full overflow-hidden leading-none rotate-180">
+            <svg data-name="Layer 1" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 120" preserveAspectRatio="none" class="relative block w-full h-16 fill-wave-dark">
+                <path d="M321.39,56.44c58-10.79,114.16-30.13,172-41.86,82.39-16.72,168.19-17.73,250.45-.39C823.78,31,906.67,72,985.66,92.83c70.05,18.48,146.53,26.09,214.34,3V0H0V27.35A600.21,600.21,0,0,0,321.39,56.44Z"></path>
+            </svg>
+        </div>
+
+        <div class="max-w-7xl mx-auto px-4 md:px-8 relative z-10">
+            <div class="text-center mb-16 reveal">
+                <h2 class="text-wave-cyan font-bold tracking-widest uppercase mb-2">What We Do</h2>
+                <h3 class="text-4xl font-heading font-bold">All-in-One Creative Solutions</h3>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Service Card 1 -->
+                <div class="group bg-wave-dark p-8 rounded-2xl border border-gray-800 hover:border-wave-cyan transition-all duration-300 hover:shadow-[0_0_30px_rgba(0,229,255,0.1)] reveal">
+                    <div class="w-14 h-14 bg-gray-800 rounded-lg flex items-center justify-center text-wave-cyan text-2xl mb-6 group-hover:bg-wave-cyan group-hover:text-wave-dark transition-colors">
+                        <i class="fa-solid fa-camera"></i>
+                    </div>
+                    <h4 class="text-xl font-bold mb-3">Photography</h4>
+                    <p class="text-gray-400 text-sm leading-relaxed">Corporate, lifestyle, product, and event photography that captures stories and emotion with visual precision.</p>
+                </div>
+
+                <!-- Service Card 2 -->
+                <div class="group bg-wave-dark p-8 rounded-2xl border border-gray-800 hover:border-wave-cyan transition-all duration-300 hover:shadow-[0_0_30px_rgba(0,229,255,0.1)] reveal">
+                    <div class="w-14 h-14 bg-gray-800 rounded-lg flex items-center justify-center text-wave-cyan text-2xl mb-6 group-hover:bg-wave-cyan group-hover:text-wave-dark transition-colors">
+                        <i class="fa-solid fa-video"></i>
+                    </div>
+                    <h4 class="text-xl font-bold mb-3">Videography</h4>
+                    <p class="text-gray-400 text-sm leading-relaxed">From short-form content to cinematic storytelling, we produce videos that speak to the heart and strengthen brands.</p>
+                </div>
+
+                <!-- Service Card 3 -->
+                <div class="group bg-wave-dark p-8 rounded-2xl border border-gray-800 hover:border-wave-cyan transition-all duration-300 hover:shadow-[0_0_30px_rgba(0,229,255,0.1)] reveal">
+                    <div class="w-14 h-14 bg-gray-800 rounded-lg flex items-center justify-center text-wave-cyan text-2xl mb-6 group-hover:bg-wave-cyan group-hover:text-wave-dark transition-colors">
+                        <i class="fa-solid fa-laptop-file"></i>
+                    </div>
+                    <h4 class="text-xl font-bold mb-3">Editing (Photo & Video)</h4>
+                    <p class="text-gray-400 text-sm leading-relaxed">Our post-production experts refine every image and frame with top-tier retouching, color grading, and cinematic edits.</p>
+                </div>
+
+                <!-- Service Card 4 -->
+                <div class="group bg-wave-dark p-8 rounded-2xl border border-gray-800 hover:border-wave-cyan transition-all duration-300 hover:shadow-[0_0_30px_rgba(0,229,255,0.1)] reveal">
+                    <div class="w-14 h-14 bg-gray-800 rounded-lg flex items-center justify-center text-wave-cyan text-2xl mb-6 group-hover:bg-wave-cyan group-hover:text-wave-dark transition-colors">
+                        <i class="fa-solid fa-pen-nib"></i>
+                    </div>
+                    <h4 class="text-xl font-bold mb-3">Graphic Design</h4>
+                    <p class="text-gray-400 text-sm leading-relaxed">We design visuals that communicate — from logos and brand identities to marketing materials and digital campaigns.</p>
+                </div>
+
+                <!-- Service Card 5 -->
+                <div class="group bg-wave-dark p-8 rounded-2xl border border-gray-800 hover:border-wave-cyan transition-all duration-300 hover:shadow-[0_0_30px_rgba(0,229,255,0.1)] reveal">
+                    <div class="w-14 h-14 bg-gray-800 rounded-lg flex items-center justify-center text-wave-cyan text-2xl mb-6 group-hover:bg-wave-cyan group-hover:text-wave-dark transition-colors">
+                        <i class="fa-solid fa-tower-broadcast"></i>
+                    </div>
+                    <h4 class="text-xl font-bold mb-3">Live Streaming</h4>
+                    <p class="text-gray-400 text-sm leading-relaxed">Professional streaming for corporate events, weddings, and launches, ensuring seamless production.</p>
+                </div>
+
+                <!-- Service Card 6 -->
+                <div class="group bg-wave-dark p-8 rounded-2xl border border-gray-800 hover:border-wave-cyan transition-all duration-300 hover:shadow-[0_0_30px_rgba(0,229,255,0.1)] reveal">
+                    <div class="w-14 h-14 bg-gray-800 rounded-lg flex items-center justify-center text-wave-cyan text-2xl mb-6 group-hover:bg-wave-cyan group-hover:text-wave-dark transition-colors">
+                        <i class="fa-solid fa-calendar-check"></i>
+                    </div>
+                    <h4 class="text-xl font-bold mb-3">Event Management</h4>
+                    <p class="text-gray-400 text-sm leading-relaxed">We handle the creative, technical, and logistical aspects of your event, guaranteeing a memorable experience.</p>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Wave SVG Separator Bottom -->
+        <div class="absolute bottom-0 left-0 w-full overflow-hidden leading-none">
+            <svg data-name="Layer 1" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 120" preserveAspectRatio="none" class="relative block w-full h-16 fill-wave-dark">
+                <path d="M321.39,56.44c58-10.79,114.16-30.13,172-41.86,82.39-16.72,168.19-17.73,250.45-.39C823.78,31,906.67,72,985.66,92.83c70.05,18.48,146.53,26.09,214.34,3V0H0V27.35A600.21,600.21,0,0,0,321.39,56.44Z"></path>
+            </svg>
+        </div>
+    </section>
+
+    <!-- Portfolio Section -->
+    <section id="portfolio" class="py-20 max-w-7xl mx-auto px-4 md:px-8">
+        <div class="text-center mb-16 reveal">
+            <h2 class="text-wave-cyan font-bold tracking-widest uppercase mb-2">Portfolio</h2>
+            <h3 class="text-4xl font-heading font-bold mb-4">Our Work Speaks for Itself</h3>
+            <p class="text-gray-400">A showcase of excellence across corporate, lifestyle, and creative sectors.</p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            <!-- Item 1: Corporate -->
+            <div class="group relative h-80 rounded-xl overflow-hidden cursor-pointer portfolio-item reveal">
+                <!-- Placeholder Image -->
+                <img src="https://images.unsplash.com/photo-1556761175-5973dc0f32e7?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Corporate" class="w-full h-full object-cover">
+                <div class="portfolio-overlay absolute inset-0 bg-gradient-to-t from-wave-dark to-transparent opacity-0 transition-opacity duration-300 flex flex-col justify-end p-6">
+                    <h4 class="text-xl font-bold text-white">Corporate Branding</h4>
+                    <p class="text-wave-cyan text-sm">Headshots & Executive</p>
+                </div>
+            </div>
+
+            <!-- Item 2: Events -->
+            <div class="group relative h-80 rounded-xl overflow-hidden cursor-pointer portfolio-item reveal">
+                <img src="https://images.unsplash.com/photo-1540039155733-5bb30b53aa14?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Events" class="w-full h-full object-cover">
+                <div class="portfolio-overlay absolute inset-0 bg-gradient-to-t from-wave-dark to-transparent opacity-0 transition-opacity duration-300 flex flex-col justify-end p-6">
+                    <h4 class="text-xl font-bold text-white">Live Events</h4>
+                    <p class="text-wave-cyan text-sm">Concerts & Galas</p>
+                </div>
+            </div>
+
+            <!-- Item 3: Creative -->
+            <div class="group relative h-80 rounded-xl overflow-hidden cursor-pointer portfolio-item reveal">
+                <img src="https://images.unsplash.com/photo-1492691527719-9d1e07e534b4?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Creative" class="w-full h-full object-cover">
+                <div class="portfolio-overlay absolute inset-0 bg-gradient-to-t from-wave-dark to-transparent opacity-0 transition-opacity duration-300 flex flex-col justify-end p-6">
+                    <h4 class="text-xl font-bold text-white">Creative Campaigns</h4>
+                    <p class="text-wave-cyan text-sm">Fashion & Music</p>
+                </div>
+            </div>
+
+             <!-- Item 4: Wedding -->
+             <div class="group relative h-80 rounded-xl overflow-hidden cursor-pointer portfolio-item reveal">
+                <img src="https://images.unsplash.com/photo-1519741497674-611481863552?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Wedding" class="w-full h-full object-cover">
+                <div class="portfolio-overlay absolute inset-0 bg-gradient-to-t from-wave-dark to-transparent opacity-0 transition-opacity duration-300 flex flex-col justify-end p-6">
+                    <h4 class="text-xl font-bold text-white">Weddings</h4>
+                    <p class="text-wave-cyan text-sm">Cinematic Captures</p>
+                </div>
+            </div>
+
+            <!-- Item 5: Product -->
+            <div class="group relative h-80 rounded-xl overflow-hidden cursor-pointer portfolio-item reveal">
+                <img src="https://images.unsplash.com/photo-1523275335684-37898b6baf30?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Product" class="w-full h-full object-cover">
+                <div class="portfolio-overlay absolute inset-0 bg-gradient-to-t from-wave-dark to-transparent opacity-0 transition-opacity duration-300 flex flex-col justify-end p-6">
+                    <h4 class="text-xl font-bold text-white">Product Photography</h4>
+                    <p class="text-wave-cyan text-sm">Studio & Lifestyle</p>
+                </div>
+            </div>
+
+            <!-- Item 6: Live Streaming -->
+            <div class="group relative h-80 rounded-xl overflow-hidden cursor-pointer portfolio-item reveal">
+                <img src="https://images.unsplash.com/photo-1598550476439-6847785fcea6?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Streaming" class="w-full h-full object-cover">
+                <div class="portfolio-overlay absolute inset-0 bg-gradient-to-t from-wave-dark to-transparent opacity-0 transition-opacity duration-300 flex flex-col justify-end p-6">
+                    <h4 class="text-xl font-bold text-white">Live Production</h4>
+                    <p class="text-wave-cyan text-sm">Streaming & Highlights</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="text-center mt-12">
+            <a href="https://drive.google.com/drive/folders/1ZWcKBTxDJL0WiyI5zRdlsfrDJVgOIFqk?usp=sharing" target="_blank" class="inline-block px-10 py-3 border border-wave-cyan text-wave-cyan font-bold rounded-full hover:bg-wave-cyan hover:text-wave-dark transition-all">
+                View Full Portfolio on Drive
+            </a>
+        </div>
+    </section>
+
+    <!-- Testimonials Section -->
+    <section class="py-20 bg-wave-slate">
+        <div class="max-w-4xl mx-auto px-4 text-center reveal">
+            <i class="fa-solid fa-quote-left text-4xl text-wave-cyan mb-6 opacity-50"></i>
+            <h3 class="text-2xl md:text-3xl font-heading font-light italic mb-8">"Wave Studios delivered world-class visuals that elevated our campaign’s entire look and feel. Their team works like a creative family."</h3>
+            <div class="flex items-center justify-center gap-4">
+                <div class="w-12 h-12 bg-gray-700 rounded-full overflow-hidden">
+                    <img src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?ixlib=rb-4.0.3&auto=format&fit=crop&w=100&q=80" alt="Client" class="w-full h-full object-cover">
+                </div>
+                <div class="text-left">
+                    <p class="font-bold text-white">Corporate Client</p>
+                    <p class="text-xs text-wave-cyan">CEO, Tech Innovations</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Packages Section -->
+    <section id="packages" class="py-24 max-w-7xl mx-auto px-4 md:px-8">
+        <div class="text-center mb-16 reveal">
+            <h2 class="text-wave-cyan font-bold tracking-widest uppercase mb-2">Pricing</h2>
+            <h3 class="text-4xl font-heading font-bold">Choose Your Package</h3>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+            <!-- Starter -->
+            <div class="bg-wave-dark border border-gray-800 rounded-2xl p-8 relative overflow-hidden reveal hover:border-gray-600 transition-colors">
+                <h4 class="text-2xl font-bold mb-2">Starter</h4>
+                <p class="text-gray-400 text-sm mb-6">Ideal for individuals and small brands.</p>
+                <ul class="space-y-3 mb-8 text-gray-300 text-sm">
+                    <li class="flex items-center gap-2"><i class="fa-solid fa-check text-wave-cyan"></i> 2 Hour Session</li>
+                    <li class="flex items-center gap-2"><i class="fa-solid fa-check text-wave-cyan"></i> 20 Edited Photos</li>
+                    <li class="flex items-center gap-2"><i class="fa-solid fa-check text-wave-cyan"></i> Digital Delivery</li>
+                </ul>
+                <a href="#contact" class="block w-full text-center py-3 border border-white rounded-lg hover:bg-white hover:text-wave-dark transition-all">Get Started</a>
+            </div>
+
+            <!-- Professional -->
+            <div class="bg-gradient-to-b from-wave-slate to-wave-dark border border-wave-cyan rounded-2xl p-8 relative transform md:-translate-y-4 shadow-[0_0_30px_rgba(0,229,255,0.1)] reveal">
+                <div class="absolute top-0 right-0 bg-wave-cyan text-wave-dark text-xs font-bold px-3 py-1 rounded-bl-lg">POPULAR</div>
+                <h4 class="text-2xl font-bold mb-2 text-wave-cyan">Professional</h4>
+                <p class="text-gray-400 text-sm mb-6">Designed for growing businesses.</p>
+                <ul class="space-y-3 mb-8 text-gray-300 text-sm">
+                    <li class="flex items-center gap-2"><i class="fa-solid fa-check text-wave-cyan"></i> Half Day Shoot</li>
+                    <li class="flex items-center gap-2"><i class="fa-solid fa-check text-wave-cyan"></i> Photo & Short Video</li>
+                    <li class="flex items-center gap-2"><i class="fa-solid fa-check text-wave-cyan"></i> Advanced Retouching</li>
+                    <li class="flex items-center gap-2"><i class="fa-solid fa-check text-wave-cyan"></i> Social Media Edits</li>
+                </ul>
+                <a href="#contact" class="block w-full text-center py-3 bg-wave-cyan text-wave-dark font-bold rounded-lg hover:bg-white transition-all">Choose Professional</a>
+            </div>
+
+            <!-- Premium -->
+            <div class="bg-wave-dark border border-gray-800 rounded-2xl p-8 reveal hover:border-gray-600 transition-colors">
+                <h4 class="text-2xl font-bold mb-2">Premium</h4>
+                <p class="text-gray-400 text-sm mb-6">Full-scale coverage.</p>
+                <ul class="space-y-3 mb-8 text-gray-300 text-sm">
+                    <li class="flex items-center gap-2"><i class="fa-solid fa-check text-wave-cyan"></i> Full Day Coverage</li>
+                    <li class="flex items-center gap-2"><i class="fa-solid fa-check text-wave-cyan"></i> Multiple Videographers</li>
+                    <li class="flex items-center gap-2"><i class="fa-solid fa-check text-wave-cyan"></i> Drone Footage</li>
+                    <li class="flex items-center gap-2"><i class="fa-solid fa-check text-wave-cyan"></i> Full Post-Production</li>
+                </ul>
+                <a href="#contact" class="block w-full text-center py-3 border border-white rounded-lg hover:bg-white hover:text-wave-dark transition-all">Go Premium</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Blog Section -->
+    <section id="blog" class="py-20 bg-wave-slate">
+        <div class="max-w-7xl mx-auto px-4 md:px-8">
+            <h2 class="text-3xl font-heading font-bold mb-10 text-center reveal">Latest Insights</h2>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <article class="reveal">
+                    <div class="h-48 rounded-lg bg-gray-800 mb-4 overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1542204165-65bf26472b9b?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" class="w-full h-full object-cover hover:scale-110 transition-transform duration-500" alt="Storytelling">
+                    </div>
+                    <h3 class="font-bold text-lg mb-2 hover:text-wave-cyan cursor-pointer">How Visual Storytelling Builds Trust</h3>
+                    <a href="#" class="text-sm text-wave-cyan hover:underline">Read Article <i class="fa-solid fa-arrow-right text-xs ml-1"></i></a>
+                </article>
+                <article class="reveal">
+                    <div class="h-48 rounded-lg bg-gray-800 mb-4 overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1533750516457-a7f992034fec?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" class="w-full h-full object-cover hover:scale-110 transition-transform duration-500" alt="Streaming">
+                    </div>
+                    <h3 class="font-bold text-lg mb-2 hover:text-wave-cyan cursor-pointer">The Future of Live Streaming</h3>
+                    <a href="#" class="text-sm text-wave-cyan hover:underline">Read Article <i class="fa-solid fa-arrow-right text-xs ml-1"></i></a>
+                </article>
+                <article class="reveal">
+                    <div class="h-48 rounded-lg bg-gray-800 mb-4 overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1603575448360-153f093fd0b2?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" class="w-full h-full object-cover hover:scale-110 transition-transform duration-500" alt="Studio Life">
+                    </div>
+                    <h3 class="font-bold text-lg mb-2 hover:text-wave-cyan cursor-pointer">Inside the Lens: A Day at Wave</h3>
+                    <a href="#" class="text-sm text-wave-cyan hover:underline">Read Article <i class="fa-solid fa-arrow-right text-xs ml-1"></i></a>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="py-24 max-w-7xl mx-auto px-4 md:px-8">
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-16">
+            <div class="reveal">
+                <h2 class="text-wave-cyan font-bold tracking-widest uppercase mb-2">Get In Touch</h2>
+                <h3 class="text-4xl font-heading font-bold mb-6">Let's bring your vision to life.</h3>
+                <p class="text-gray-400 mb-8">Ready to start your next project? Drop us a message or visit us at our studio.</p>
+
+                <div class="space-y-6">
+                    <div class="flex items-center gap-4">
+                        <div class="w-10 h-10 rounded-full bg-gray-800 flex items-center justify-center text-wave-cyan"><i class="fa-solid fa-location-dot"></i></div>
+                        <div>
+                            <p class="font-bold">Location</p>
+                            <p class="text-gray-400 text-sm">123 Media Street, Cape Town, SA</p>
+                        </div>
+                    </div>
+                    <div class="flex items-center gap-4">
+                        <div class="w-10 h-10 rounded-full bg-gray-800 flex items-center justify-center text-wave-cyan"><i class="fa-solid fa-envelope"></i></div>
+                        <div>
+                            <p class="font-bold">Email</p>
+                            <a href="mailto:info@wavestudios.co.za" class="text-gray-400 text-sm hover:text-white">info@wavestudios.co.za</a>
+                        </div>
+                    </div>
+                    <div class="flex items-center gap-4">
+                        <div class="w-10 h-10 rounded-full bg-gray-800 flex items-center justify-center text-wave-cyan"><i class="fa-solid fa-phone"></i></div>
+                        <div>
+                            <p class="font-bold">Phone / WhatsApp</p>
+                            <p class="text-gray-400 text-sm">+27 123 456 7890</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Contact Form -->
+            <form class="bg-wave-slate p-8 rounded-2xl border border-gray-800 reveal">
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
+                    <div>
+                        <label class="block text-sm font-bold mb-2 text-gray-400">Name</label>
+                        <input type="text" class="w-full bg-wave-dark border border-gray-700 rounded-lg px-4 py-3 focus:outline-none focus:border-wave-cyan text-white" placeholder="John Doe">
+                    </div>
+                    <div>
+                        <label class="block text-sm font-bold mb-2 text-gray-400">Email</label>
+                        <input type="email" class="w-full bg-wave-dark border border-gray-700 rounded-lg px-4 py-3 focus:outline-none focus:border-wave-cyan text-white" placeholder="john@example.com">
+                    </div>
+                </div>
+                <div class="mb-6">
+                    <label class="block text-sm font-bold mb-2 text-gray-400">Service Interested In</label>
+                    <select class="w-full bg-wave-dark border border-gray-700 rounded-lg px-4 py-3 focus:outline-none focus:border-wave-cyan text-white">
+                        <option>Photography</option>
+                        <option>Videography</option>
+                        <option>Live Streaming</option>
+                        <option>Graphic Design</option>
+                        <option>Event Management</option>
+                    </select>
+                </div>
+                <div class="mb-6">
+                    <label class="block text-sm font-bold mb-2 text-gray-400">Message</label>
+                    <textarea class="w-full bg-wave-dark border border-gray-700 rounded-lg px-4 py-3 focus:outline-none focus:border-wave-cyan text-white h-32" placeholder="Tell us about your project..."></textarea>
+                </div>
+                <button type="button" class="w-full bg-wave-cyan text-wave-dark font-bold py-4 rounded-lg hover:bg-white transition-all transform hover:-translate-y-1">Send Message</button>
+            </form>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-black py-12 border-t border-gray-900">
+        <div class="max-w-7xl mx-auto px-4 md:px-8 flex flex-col md:flex-row justify-between items-center gap-6">
+            <div class="text-2xl font-heading font-bold tracking-tighter flex items-center gap-2">
+                <i class="fa-solid fa-water text-gray-600 text-2xl"></i>
+                <span class="text-gray-400">WAVE<span class="text-gray-600">STUDIOS</span></span>
+            </div>
+            
+            <div class="flex gap-6 text-sm text-gray-500 font-semibold">
+                <a href="#home" class="hover:text-wave-cyan">Home</a>
+                <a href="#about" class="hover:text-wave-cyan">About</a>
+                <a href="#services" class="hover:text-wave-cyan">Services</a>
+                <a href="#portfolio" class="hover:text-wave-cyan">Portfolio</a>
+            </div>
+
+            <div class="flex gap-4">
+                <a href="#" class="w-10 h-10 rounded-full bg-gray-900 flex items-center justify-center text-gray-400 hover:bg-wave-cyan hover:text-wave-dark transition-all"><i class="fa-brands fa-facebook-f"></i></a>
+                <a href="#" class="w-10 h-10 rounded-full bg-gray-900 flex items-center justify-center text-gray-400 hover:bg-wave-cyan hover:text-wave-dark transition-all"><i class="fa-brands fa-instagram"></i></a>
+                <a href="#" class="w-10 h-10 rounded-full bg-gray-900 flex items-center justify-center text-gray-400 hover:bg-wave-cyan hover:text-wave-dark transition-all"><i class="fa-brands fa-linkedin-in"></i></a>
+                <a href="#" class="w-10 h-10 rounded-full bg-gray-900 flex items-center justify-center text-gray-400 hover:bg-wave-cyan hover:text-wave-dark transition-all"><i class="fa-brands fa-youtube"></i></a>
+            </div>
+        </div>
+        <div class="text-center mt-8 text-gray-700 text-xs">
+            &copy; <span id="year"></span> Wave Studios. All Rights Reserved.
+        </div>
+    </footer>
+
+    <!-- JavaScript -->
+    <script>
+        // Update Year
+        document.getElementById('year').textContent = new Date().getFullYear();
+
+        // Navbar Scroll Effect
+        const navbar = document.getElementById('navbar');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 50) {
+                navbar.classList.add('scrolled-nav');
+            } else {
+                navbar.classList.remove('scrolled-nav');
+            }
+        });
+
+        // Mobile Menu Toggle
+        const mobileBtn = document.getElementById('mobile-menu-btn');
+        const closeBtn = document.getElementById('close-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        const mobileLinks = document.querySelectorAll('.mobile-link');
+
+        function toggleMenu() {
+            mobileMenu.classList.toggle('translate-x-full');
+        }
+
+        mobileBtn.addEventListener('click', toggleMenu);
+        closeBtn.addEventListener('click', toggleMenu);
+        
+        mobileLinks.forEach(link => {
+            link.addEventListener('click', toggleMenu);
+        });
+
+        // Scroll Reveal Animation
+        function reveal() {
+            var reveals = document.querySelectorAll(".reveal");
+            for (var i = 0; i < reveals.length; i++) {
+                var windowHeight = window.innerHeight;
+                var elementTop = reveals[i].getBoundingClientRect().top;
+                var elementVisible = 150;
+                if (elementTop < windowHeight - elementVisible) {
+                    reveals[i].classList.add("active");
+                }
+            }
+        }
+        window.addEventListener("scroll", reveal);
+        // Trigger once on load
+        reveal();
+    </script>
+</body>
+</html>
